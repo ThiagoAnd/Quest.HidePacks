@@ -60,6 +60,8 @@ target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE ${SHARED_DIR})
 
 RECURSE_FILES(src_inline_hook_beatsaber_hook_local_extra_c ${EXTERN_DIR}/includes/beatsaber-hook/shared/inline-hook/*.c)
 RECURSE_FILES(src_inline_hook_beatsaber_hook_local_extra_cpp ${EXTERN_DIR}/includes/beatsaber-hook/shared/inline-hook/*.cpp)
+# src/hookfix/And64InlineHook.cpp is a patched copy (stacked hooks crash at startup, see the note in that file): leave the original out.
+list(FILTER src_inline_hook_beatsaber_hook_local_extra_cpp EXCLUDE REGEX "And64InlineHook\\.cpp$")
 
 target_sources(${COMPILE_ID} PRIVATE ${src_inline_hook_beatsaber_hook_local_extra_c})
 target_sources(${COMPILE_ID} PRIVATE ${src_inline_hook_beatsaber_hook_local_extra_cpp})
